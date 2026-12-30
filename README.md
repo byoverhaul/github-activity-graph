@@ -1,6 +1,6 @@
 # GitHub activity graph
 
-SVG cards of one GitHub account's contributions, hosted by you, dropped into a profile README like any other image. This repo is the instance behind [github-stats.rifkiramadhani.my.id](https://github-stats.rifkiramadhani.my.id). It is not a public graph-as-a-service. Username is pinned in the environment. `/graph` and `/streak` ignore `?username=`, so other people cannot spend your GitHub API quota.
+SVG cards of one GitHub account's contributions, hosted by you, dropped into a profile README like any other image. This repo is the instance behind [github-stats.byoverhaul.com](https://github-stats.byoverhaul.com). It is not a public graph-as-a-service. Username is pinned in the environment. `/graph` and `/streak` ignore `?username=`, so other people cannot spend your GitHub API quota.
 
 ```markdown
 ![Activity Graph](https://your-domain.example/graph)
@@ -37,7 +37,7 @@ Put that value in `GITHUB_TOKEN`. Put the account login in `GITHUB_USERNAME`, wi
 ## Local install
 
 ```bash
-git clone git@github.com:rifkifajarramadhani/github-activity-graph.git
+git clone git@github.com:byoverhaul/github-activity-graph.git
 cd github-activity-graph
 cp .env.example .env
 ```
@@ -45,7 +45,7 @@ cp .env.example .env
 HTTPS clone if you do not have SSH keys on GitHub:
 
 ```bash
-git clone https://github.com/rifkifajarramadhani/github-activity-graph.git
+git clone https://github.com/byoverhaul/github-activity-graph.git
 ```
 
 Edit `.env`. The file is gitignored.
@@ -139,7 +139,7 @@ The production image is `oven/bun` on Alpine. It installs production dependencie
 
 ## This instance
 
-A push to `main` on [rifkifajarramadhani/github-activity-graph](https://github.com/rifkifajarramadhani/github-activity-graph) runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). It runs the typecheck and test suite, builds `ghcr.io/rifkifajarramadhani/github-activity-graph` at `latest` and at the commit SHA, and then SSHs into the VPS to check the repo out at that SHA with `git reset --hard` and run `deploy/vps/deploy.sh`. Traefik on the shared `edge` network terminates TLS for `github-stats.rifkiramadhani.my.id`.
+A push to `main` on [byoverhaul/github-activity-graph](https://github.com/byoverhaul/github-activity-graph) runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). It runs the typecheck and test suite, builds `ghcr.io/byoverhaul/github-activity-graph` at `latest` and at the commit SHA, and then SSHs into the VPS to check the repo out at that SHA with `git reset --hard` and run `deploy/vps/deploy.sh`. Traefik on the shared `edge` network terminates TLS for `github-stats.byoverhaul.com`.
 
 Pull requests and pushes to `main` also run [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (typecheck + test) and [`.github/workflows/security.yml`](.github/workflows/security.yml) (`bun audit`, also scheduled weekly).
 
@@ -162,13 +162,13 @@ The VPS `.env` is a different file. That is where `GITHUB_TOKEN` and `GITHUB_USE
 
 ### One-time VPS bootstrap
 
-1. Point `github-stats.rifkiramadhani.my.id` at the VPS.
+1. Point `github-stats.byoverhaul.com` at the VPS.
 2. Confirm the shared Traefik proxy and the external Docker network `edge` already exist.
 3. Install [docker-rollout](https://github.com/wowu/docker-rollout) on the VPS. `deploy/vps/deploy.sh` calls `docker rollout activity-graph-prod`.
 4. Clone the repo and create `.env` by hand. The file is gitignored, so later `git reset --hard` leaves it alone:
 
 ```bash
-git clone git@github.com:rifkifajarramadhani/github-activity-graph.git ~/github-activity-graph
+git clone git@github.com:byoverhaul/github-activity-graph.git ~/github-activity-graph
 cd ~/github-activity-graph
 cp .env.example .env
 # fill GITHUB_TOKEN and GITHUB_USERNAME
@@ -177,7 +177,7 @@ cp .env.example .env
 5. Log Docker into GHCR so the VPS can pull the image:
 
 ```bash
-echo "$GHCR_TOKEN" | docker login ghcr.io -u rifkifajarramadhani --password-stdin
+echo "$GHCR_TOKEN" | docker login ghcr.io -u byoverhaul --password-stdin
 ```
 
 `GHCR_TOKEN` needs `read:packages`. A classic PAT with that scope, or a fine-grained token with read on this package, both work.

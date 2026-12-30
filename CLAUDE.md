@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **GitHub Activity Graph**: a self-hosted Hono + Bun service that renders
 SVG contribution cards for a single pinned GitHub account
-(`github-stats.rifkiramadhani.my.id`). `/graph` draws an 840×320 smooth line
+(`github-stats.byoverhaul.com`). `/graph` draws an 840×320 smooth line
 chart over a recent window; `/streak` draws an 840×280 day-rail over the full
 account history; `/` serves a local/hosted workbench preview of both cards;
 `/health` returns `{ "ok": true }`.
@@ -168,9 +168,9 @@ Follow [DESIGN.md](DESIGN.md) as the visual source of truth:
   `production` (copies `src/` with no compile step, runs as `USER bun`, starts
   with `bun --no-env-file src/server.ts`).
 - [docker-compose.yml](docker-compose.yml) defines `dev` (local `127.0.0.1:3000`)
-  and `prod` (`ghcr.io/rifkifajarramadhani/github-activity-graph:${IMAGE_TAG:-latest}`,
+  and `prod` (`ghcr.io/byoverhaul/github-activity-graph:${IMAGE_TAG:-latest}`,
   hardened with `no-new-privileges:true` and `cap_drop: [ALL]`, Traefik labels
-  for `github-stats.rifkiramadhani.my.id`, external `edge` network, `bun -e`
+  for `github-stats.byoverhaul.com`, external `edge` network, `bun -e`
   `fetch('/health')` healthcheck). Do not expect `--profile prod` to boot on a
   machine without the external `edge` network and Traefik.
 - [.github/workflows/deploy.yml](.github/workflows/deploy.yml) runs on push to

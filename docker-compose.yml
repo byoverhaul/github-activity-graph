@@ -17,7 +17,7 @@ services:
 
   activity-graph-prod:
     profiles: [prod]
-    image: ghcr.io/rifkifajarramadhani/github-activity-graph:${IMAGE_TAG:-latest}
+    image: ghcr.io/byoverhaul/github-activity-graph:${IMAGE_TAG:-latest}
     build:
       context: .
       target: production
@@ -37,7 +37,7 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=edge
-      - "traefik.http.routers.activity-graph.rule=Host(`github-stats.rifkiramadhani.my.id`)"
+      - "traefik.http.routers.activity-graph.rule=Host(`github-stats.byoverhaul.com`) || Host(`github-stats.rifkiramadhani.my.id`)"
       - traefik.http.routers.activity-graph.entrypoints=websecure
       - traefik.http.routers.activity-graph.tls=true
       - traefik.http.routers.activity-graph.tls.certresolver=letsencrypt
